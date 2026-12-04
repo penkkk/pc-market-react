@@ -1,0 +1,31 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 30px;
+  background: #252422;
+  color: white;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -20% -10% auto auto;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #c44713;
+  filter: blur(85px);
+  opacity: 0.46;
+}
+.heroImage {
+  position: relative;
+  width: min(100%, 560px);
+  max-height: 520px;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 30px rgb(0 0 0 / 28%));
+}
+.feature {
+  border: 1px solid #e8e1d7;
+  border-radius: 18px;
+  background: #fff;
+  padding: 22px;
+}

@@ -1,0 +1,16 @@
+.intro {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #eee1d1, #faf7f1 65%);
+}
+.intro::after {
+  content: '';
+  position: absolute;
+  right: -40px;
+  top: -80px;
+  width: 280px;
+  height: 280px;
+  border: 36px solid rgb(196 71 19 / 9%);
+  border-radius: 50%;
+}

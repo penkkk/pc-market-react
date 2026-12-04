@@ -1,0 +1,19 @@
+.aside {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #252422;
+  color: white;
+}
+.aside::after {
+  content: '';
+  position: absolute;
+  right: -100px;
+  bottom: -130px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: #c44713;
+  filter: blur(40px);
+  opacity: 0.5;
+}

@@ -1,0 +1,12 @@
+.media {
+  min-height: 420px;
+  border-radius: 28px;
+}
+.media img {
+  max-height: 560px;
+}
+@media (max-width: 640px) {
+  .media {
+    min-height: 310px;
+  }
+}

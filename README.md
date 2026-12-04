@@ -1,17 +1,75 @@
-# React + Vite
+# КР №5 — PcMarket
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA интернет-магазина компьютеров и видеокарт на **React 19 + Vite**. Проект продолжает предметную область предыдущей работы `pc-market-js`: перенесены товары, визуальный стиль и идея каталога, а интерфейс переведён на компонентную архитектуру.
 
-Currently, two official plugins are available:
+## Студент
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- ФИО: заполнить перед сдачей
+- Группа: заполнить перед сдачей
 
-## React Compiler
+## Запуск
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+bun install
+bun run dev
+```
 
-## Expanding the ESLint configuration
+Также можно использовать `npm install` и `npm run dev`. Проверка сборки: `bun run build`. Локальный адрес Vite выводится в терминале (обычно `http://localhost:5173/`). Для прямого открытия маршрутов на хостинге требуется SPA fallback на `index.html`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-# pc-market-react
+## Маршруты
+
+| Адрес | Страница |
+| --- | --- |
+| `/` | Главная |
+| `/catalog` | Каталог |
+| `/catalog/:productId` | Товар по ID; для неизвестного ID показывается «Товар не найден» |
+| `/order` | Форма заявки; `?productId=1` выбирает товар |
+| `/cart` | Корзина |
+| `*` | Страница 404 |
+
+Проверочные адреса из задания: `/catalog/1`, `/catalog/999`, `/unknown-page`.
+
+## Структура
+
+```text
+public/
+  products.json          mock-данные десяти товаров
+  img/, fonts/          изображения и шрифты из предыдущей работы
+src/
+  api/productsApi.js    getProducts(), getProductById()
+  components/           Header, Footer, ProductCard, ProductList,
+                        CatalogControls, FormField
+  context/              провайдер и хук корзины, localStorage
+  pages/                HomePage, CatalogPage, ProductPage,
+                        OrderPage, CartPage, NotFoundPage
+  utils/                фильтрация/сортировка, формат цен, валидация
+  App.jsx               маршруты и общий каркас
+  index.css             Tailwind и общие токены/элементы интерфейса
+  *.module.css          локальные стили карточек и страниц
+```
+
+## Данные и API/mock-слой
+
+`getProducts()` и `getProductById(productId)` загружают `public/products.json` через `fetch`. Компоненты не знают расположение файла, поэтому источник позже можно заменить backend API внутри `src/api/productsApi.js`. Каталог, страница товара и корзина показывают загрузку, ошибку и кнопку повторного запроса. Для демонстрации ошибки можно временно переименовать `public/products.json` и обновить страницу.
+
+## Возможности
+
+- Каталог: поиск по названию, фильтры по категории и цене, сортировка по цене и названию, пустое состояние.
+- Карточка товара: фото или заглушка, цена, наличие, переход к подробностям, добавление в корзину.
+- Страница товара: маршрут с параметром, характеристики, гарантия, наличие, ссылка на заявку, сообщение при неизвестном ID.
+- Заявка: controlled-поля имени, телефона, e-mail, товара/темы, комментария и согласия. Ошибки выводятся рядом с полями. Успешная отправка демонстрационная: реальный сервер не подключён.
+- Корзина: добавление, изменение количества, удаление, общая сумма, промокод `PCMARKET5` на 5% и сохранение в `localStorage`.
+- Черновик заявки сохраняется в `localStorage` и удаляется после корректной подготовки заявки.
+- Адаптивный интерфейс с Tailwind CSS и CSS Modules для локальных стилей. Иконки — Lucide React.
+
+## Самостоятельные доработки и проверка
+
+1. Добавьте товар в корзину, измените количество, обновите страницу: состояние сохранится.
+2. Введите `PCMARKET5`: сумма уменьшится на 5%.
+3. Перейдите из карточки товара на `/order?productId=1`: товар выбран в форме.
+4. Отправьте пустую форму, затем неверные e-mail и телефон: ошибки появятся на странице. После корректного ввода появится сообщение об успешной подготовке заявки.
+5. Проверьте `/catalog/999` и `/unknown-page`: показываются разные состояния — отсутствующий товар и неизвестный маршрут.
+
+## Подготовка к сдаче
+
+Укажите ФИО и группу выше, проверьте запуск и консоль браузера, добавьте ссылку на опубликованную версию сюда после деплоя. В СДО сдаётся ссылка на итоговый репозиторий.
