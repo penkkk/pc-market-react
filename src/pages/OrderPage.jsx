@@ -66,7 +66,7 @@ export default function OrderPage() {
         localStorage.setItem(DRAFT_KEY, JSON.stringify(values))
       else localStorage.removeItem(DRAFT_KEY)
     } catch {
-      /* Storage may be disabled. */
+      /*  */
     }
   }, [values])
 

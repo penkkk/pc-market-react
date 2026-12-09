@@ -10,7 +10,7 @@ const navItems = [
 
 export default function Header() {
   const { cartCount } = useShop()
-  const cartLabel = `${cartCount} ${cartCount % 10 === 1 && cartCount % 100 !== 11 ? 'товар' : cartCount % 10 >= 2 && cartCount % 10 <= 4 && (cartCount % 100 < 12 || cartCount % 100 > 14) ? 'товара' : 'товаров'} в корзине`
+  const cartLabel = `${cartCount} в корзине`
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-[#e7e1d7] bg-[#f7f4ed]/95 backdrop-blur-xl">
